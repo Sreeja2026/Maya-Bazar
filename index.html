@@ -1,0 +1,2125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Mayabazar Restaurant — Legendary North Indian & Chinese · Secunderabad</title>
+<meta name="description" content="Mayabazar Restaurant – Karkhana, Secunderabad. Authentic North Indian & Chinese cuisine. Special Chicken Biryani, Butter Naan, Paneer Curry. 12,900+ reviews. Order on Swiggy & Zomato."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Yeseva+One&family=Philosopher:ital,wght@0,400;0,700;1,400&family=IM+Fell+English:ital@0;1&family=Lato:wght@300;400;700&display=swap" rel="stylesheet"/>
+
+<style>
+/* ══════════════════════════════════════════════════
+   DESIGN TOKENS — Cinematic Vintage Indian
+══════════════════════════════════════════════════ */
+:root {
+  --maroon:       #5c0a14;
+  --maroon2:      #7a1020;
+  --maroon3:      #9b1a2e;
+  --maroon-deep:  #3a0509;
+  --maroon-glow:  rgba(92,10,20,0.6);
+
+  --gold:         #c9963a;
+  --gold2:        #e8b84b;
+  --gold3:        #f5d58a;
+  --gold-pale:    #fdf0c8;
+  --gold-dim:     rgba(201,150,58,0.18);
+  --gold-glow:    rgba(232,184,75,0.3);
+  --gold-border:  rgba(201,150,58,0.35);
+
+  --cream:        #fdf6e8;
+  --cream2:       #ede3c8;
+  --cream3:       #c9b98a;
+  --cream4:       #8a7a58;
+
+  --ink:          #1a0d08;
+  --ink2:         #2e1a10;
+
+  --r:    10px;
+  --r-sm: 6px;
+  --r-lg: 16px;
+
+  --ease-out: cubic-bezier(0.16,1,0.3,1);
+  --ease-spring: cubic-bezier(0.34,1.56,0.64,1);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  font-family: 'Lato', sans-serif;
+  background: var(--cream);
+  color: var(--ink);
+  overflow-x: hidden;
+}
+
+/* ── Film Grain Overlay ── */
+body::after {
+  content: '';
+  position: fixed; inset: 0; z-index: 1000;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.68' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='1'/%3E%3C/svg%3E");
+  opacity: 0.04;
+  mix-blend-mode: multiply;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--cream2); }
+::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 2px; }
+
+/* ══════════════════════════════════════════════════
+   VINTAGE ORNAMENT SYSTEM
+══════════════════════════════════════════════════ */
+.orn-border {
+  border: 1px solid var(--gold-border);
+  position: relative;
+}
+.orn-border::before,
+.orn-border::after {
+  content: '✦';
+  position: absolute;
+  color: var(--gold);
+  font-size: 0.7rem;
+  line-height: 1;
+}
+.orn-border::before { top: -6px; left: 50%; transform: translateX(-50%); background: inherit; padding: 0 6px; }
+
+.corner-ornament {
+  position: absolute;
+  width: 20px; height: 20px;
+  border-color: var(--gold);
+  border-style: solid;
+  opacity: 0.6;
+}
+.corner-ornament.tl { top: 8px; left: 8px; border-width: 1.5px 0 0 1.5px; }
+.corner-ornament.tr { top: 8px; right: 8px; border-width: 1.5px 1.5px 0 0; }
+.corner-ornament.bl { bottom: 8px; left: 8px; border-width: 0 0 1.5px 1.5px; }
+.corner-ornament.br { bottom: 8px; right: 8px; border-width: 0 1.5px 1.5px 0; }
+
+.divider-ornament {
+  display: flex; align-items: center; gap: 12px;
+  color: var(--gold); margin: 1.5rem 0;
+}
+.divider-ornament::before, .divider-ornament::after {
+  content: ''; flex: 1; height: 1px;
+  background: linear-gradient(to right, transparent, var(--gold-border), transparent);
+}
+.divider-ornament span { font-size: 0.75rem; white-space: nowrap; letter-spacing: 0.2em; opacity: 0.8; }
+
+/* ══════════════════════════════════════════════════
+   NAVIGATION
+══════════════════════════════════════════════════ */
+#nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 500;
+  height: 66px;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 5vw;
+  background: transparent;
+  transition: background 0.4s, box-shadow 0.4s, border-color 0.4s;
+  border-bottom: 1px solid transparent;
+}
+#nav.scrolled {
+  background: rgba(58,5,9,0.97);
+  backdrop-filter: blur(12px);
+  border-bottom-color: var(--gold-border);
+  box-shadow: 0 4px 24px rgba(0,0,0,0.3);
+}
+#nav.scrolled .nav-logo-main { color: var(--gold2); }
+#nav.scrolled .nav-links a { color: var(--cream2); }
+#nav.scrolled .nav-links a:hover { color: var(--gold2); }
+#nav.scrolled .nav-cta { background: var(--gold); color: var(--maroon-deep); }
+
+.nav-logo { text-decoration: none; display: flex; flex-direction: column; }
+.nav-logo-main {
+  font-family: 'Yeseva One', serif;
+  font-size: 1.35rem; color: var(--cream);
+  letter-spacing: 0.04em; line-height: 1;
+  transition: color 0.3s;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.4);
+}
+.nav-logo-telugu {
+  font-size: 0.65rem; color: var(--gold3); letter-spacing: 0.05em;
+  margin-top: 2px;
+  text-shadow: none;
+}
+
+.nav-links {
+  display: flex; align-items: center; gap: 2rem; list-style: none;
+}
+@media (max-width: 720px) { .nav-links { display: none; } }
+.nav-links a {
+  font-size: 0.75rem; font-weight: 700;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--cream); text-decoration: none;
+  position: relative; transition: color 0.2s;
+  text-shadow: 0 1px 4px rgba(0,0,0,0.5);
+}
+.nav-links a::after {
+  content: ''; position: absolute; left: 0; bottom: -3px; right: 0;
+  height: 1px; background: var(--gold);
+  transform: scaleX(0); transform-origin: left;
+  transition: transform 0.3s var(--ease-out);
+}
+.nav-links a:hover::after { transform: scaleX(1); }
+
+.nav-cta {
+  background: rgba(201,150,58,0.2); color: var(--gold3);
+  border: 1px solid var(--gold-border);
+  border-radius: var(--r-sm);
+  padding: 0.5rem 1.3rem;
+  font-family: 'Lato', sans-serif;
+  font-size: 0.72rem; font-weight: 700;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  cursor: pointer; transition: all 0.25s;
+}
+.nav-cta:hover { background: var(--gold); color: var(--maroon-deep); }
+
+/* ══════════════════════════════════════════════════
+   HERO
+══════════════════════════════════════════════════ */
+#hero {
+  min-height: 100svh; position: relative;
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+  background: var(--maroon-deep);
+}
+
+/* Radial maroon gradient layers */
+.hero-bg {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 90% 80% at 50% 40%, var(--maroon2) 0%, var(--maroon-deep) 70%),
+    var(--maroon-deep);
+}
+
+/* Vintage diamond / geometric pattern */
+.hero-pattern {
+  position: absolute; inset: 0; opacity: 0.07;
+  background-image:
+    repeating-linear-gradient(45deg, var(--gold) 0px, var(--gold) 1px, transparent 1px, transparent 30px),
+    repeating-linear-gradient(-45deg, var(--gold) 0px, var(--gold) 1px, transparent 1px, transparent 30px);
+  mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+}
+
+/* Vintage film-reel border top & bottom */
+.hero-filmstrip {
+  position: absolute; left: 0; right: 0; height: 28px;
+  display: flex; align-items: center;
+  background: rgba(0,0,0,0.4);
+  border-top: 1px solid var(--gold-border);
+  border-bottom: 1px solid var(--gold-border);
+  overflow: hidden;
+}
+.hero-filmstrip.top { top: 0; }
+.hero-filmstrip.bottom { bottom: 0; }
+.filmstrip-holes {
+  display: flex; gap: 0; flex-shrink: 0;
+  animation: filmRoll 8s linear infinite;
+}
+.filmstrip-holes span {
+  display: block; width: 20px; height: 16px;
+  border: 1.5px solid rgba(201,150,58,0.4);
+  border-radius: 2px; margin: 0 6px;
+  flex-shrink: 0;
+}
+@keyframes filmRoll { to { transform: translateX(-50%); } }
+
+/* Decorative concentric oval */
+.hero-oval {
+  position: absolute; width: 560px; height: 560px;
+  border-radius: 50%;
+  border: 1px solid rgba(201,150,58,0.12);
+  top: 50%; left: 50%; transform: translate(-50%, -50%);
+  animation: ovalPulse 6s ease-in-out infinite;
+}
+.hero-oval::before {
+  content: ''; position: absolute; inset: 24px;
+  border-radius: 50%; border: 1px solid rgba(201,150,58,0.2);
+}
+.hero-oval::after {
+  content: ''; position: absolute; inset: 52px;
+  border-radius: 50%; border: 1px solid rgba(201,150,58,0.3);
+}
+@keyframes ovalPulse {
+  0%,100% { transform: translate(-50%,-50%) scale(1); opacity: 0.8; }
+  50% { transform: translate(-50%,-50%) scale(1.04); opacity: 1; }
+}
+@media (max-width: 600px) { .hero-oval { width: 320px; height: 320px; } }
+
+/* Corner flourishes */
+.hero-corner {
+  position: absolute; width: 80px; height: 80px;
+  opacity: 0.4;
+}
+.hero-corner svg { width: 100%; height: 100%; }
+.hero-corner.tl { top: 40px; left: 40px; }
+.hero-corner.tr { top: 40px; right: 40px; transform: scaleX(-1); }
+.hero-corner.bl { bottom: 40px; left: 40px; transform: scaleY(-1); }
+.hero-corner.br { bottom: 40px; right: 40px; transform: scale(-1); }
+@media (max-width: 600px) {
+  .hero-corner { width: 50px; height: 50px; }
+  .hero-corner.tl,.hero-corner.tr { top: 40px; }
+  .hero-corner.bl,.hero-corner.br { bottom: 40px; }
+}
+
+.hero-content {
+  position: relative; z-index: 2;
+  text-align: center; padding: 2rem 5vw;
+  max-width: 860px;
+}
+
+.hero-sup {
+  display: inline-flex; align-items: center; gap: 10px;
+  margin-bottom: 1.5rem;
+  animation: fadeUp 0.8s 0.2s var(--ease-out) both;
+}
+.hero-sup-line { width: 30px; height: 1px; background: var(--gold); }
+.hero-sup-text {
+  font-size: 0.65rem; font-weight: 700; letter-spacing: 0.35em;
+  text-transform: uppercase; color: var(--gold2);
+}
+
+.hero-title {
+  font-family: 'Yeseva One', serif;
+  font-size: clamp(3.2rem, 10vw, 7.5rem);
+  color: var(--gold-pale);
+  letter-spacing: 0.04em; line-height: 0.9;
+  margin-bottom: 0.4rem;
+  animation: fadeUp 0.9s 0.3s var(--ease-out) both;
+  text-shadow: 0 4px 30px rgba(0,0,0,0.5), 0 0 80px rgba(201,150,58,0.2);
+}
+.hero-title-telugu {
+  display: block;
+  font-size: clamp(1rem, 3vw, 1.8rem);
+  font-family: 'Philosopher', serif;
+  color: var(--gold);
+  letter-spacing: 0.08em; margin-top: 0.4rem; margin-bottom: 1.4rem;
+  animation: fadeUp 0.9s 0.45s var(--ease-out) both;
+}
+
+.hero-tagline {
+  font-family: 'IM Fell English', serif;
+  font-style: italic; font-size: clamp(1rem, 2.5vw, 1.3rem);
+  color: var(--cream2); letter-spacing: 0.05em; line-height: 1.7;
+  margin-bottom: 2.5rem;
+  animation: fadeUp 0.9s 0.55s var(--ease-out) both;
+}
+
+.hero-actions {
+  display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+  animation: fadeUp 0.9s 0.7s var(--ease-out) both;
+}
+
+.btn-royal {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--gold);
+  color: var(--maroon-deep);
+  border: none; border-radius: var(--r-sm);
+  padding: 0.85rem 2rem;
+  font-family: 'Lato', sans-serif;
+  font-size: 0.82rem; font-weight: 700;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  text-decoration: none; cursor: pointer;
+  transition: all 0.25s;
+  box-shadow: 0 4px 20px rgba(201,150,58,0.4), inset 0 1px 0 rgba(255,255,255,0.2);
+  position: relative; overflow: hidden;
+}
+.btn-royal::before {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(to bottom, rgba(255,255,255,0.15), transparent);
+}
+.btn-royal:hover {
+  background: var(--gold2); transform: translateY(-3px);
+  box-shadow: 0 8px 30px rgba(201,150,58,0.5);
+}
+
+.btn-outline {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: transparent;
+  color: var(--cream2);
+  border: 1px solid rgba(253,246,232,0.3);
+  border-radius: var(--r-sm);
+  padding: 0.85rem 2rem;
+  font-family: 'Lato', sans-serif;
+  font-size: 0.82rem; font-weight: 700;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  text-decoration: none; cursor: pointer;
+  transition: all 0.25s;
+}
+.btn-outline:hover {
+  border-color: var(--gold); color: var(--gold2);
+  transform: translateY(-3px);
+}
+
+/* Hero stats bar */
+.hero-stats {
+  display: flex; justify-content: center; gap: 3rem; flex-wrap: wrap;
+  margin-top: 3.5rem; padding-top: 2rem;
+  border-top: 1px solid rgba(201,150,58,0.2);
+  animation: fadeUp 0.9s 0.85s var(--ease-out) both;
+}
+.hero-stat { text-align: center; }
+.hero-stat-num {
+  font-family: 'Yeseva One', serif;
+  font-size: 1.9rem; color: var(--gold2); display: block; line-height: 1;
+}
+.hero-stat-label {
+  font-size: 0.62rem; font-weight: 700; letter-spacing: 0.2em;
+  text-transform: uppercase; color: var(--cream3); margin-top: 3px;
+}
+
+/* Floating badge */
+.hero-badge {
+  position: absolute; top: 50%; right: 5vw;
+  transform: translateY(-50%);
+  animation: fadeUp 1s 0.9s var(--ease-out) both;
+}
+@media (max-width: 900px) { .hero-badge { display: none; } }
+.badge-circle {
+  width: 130px; height: 130px; border-radius: 50%;
+  background: var(--maroon2);
+  border: 2px solid var(--gold-border);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center; gap: 2px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+  animation: rotateSlow 20s linear infinite;
+  position: relative; padding: 10px;
+}
+.badge-circle::before {
+  content: '';
+  position: absolute; inset: 6px; border-radius: 50%;
+  border: 1px dashed rgba(201,150,58,0.3);
+}
+.badge-since { font-size: 0.55rem; font-weight: 700; letter-spacing: 0.2em; color: var(--gold); text-transform: uppercase; }
+.badge-name { font-family: 'Yeseva One', serif; font-size: 0.9rem; color: var(--cream); line-height: 1.2; }
+.badge-sub { font-size: 0.55rem; color: var(--cream3); letter-spacing: 0.1em; }
+@keyframes rotateSlow { to { transform: rotate(360deg); } }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ══════════════════════════════════════════════════
+   SECTION COMMONS
+══════════════════════════════════════════════════ */
+section:not(#hero) { padding: 5.5rem 5vw; position: relative; }
+
+.section-head { text-align: center; margin-bottom: 3rem; }
+.section-eyebrow {
+  font-size: 0.62rem; font-weight: 700; letter-spacing: 0.35em;
+  text-transform: uppercase; color: var(--gold);
+  display: block; margin-bottom: 0.7rem;
+}
+.section-title {
+  font-family: 'Yeseva One', serif;
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  color: var(--maroon); line-height: 1.05; letter-spacing: 0.02em;
+}
+.section-title em { font-style: italic; color: var(--gold); }
+
+/* Scroll reveal */
+.reveal {
+  opacity: 0; transform: translateY(30px);
+  transition: opacity 0.8s var(--ease-out), transform 0.8s var(--ease-out);
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+
+/* ══════════════════════════════════════════════════
+   TRUST BAR
+══════════════════════════════════════════════════ */
+#trust-bar {
+  background: var(--maroon);
+  padding: 1.8rem 5vw;
+  display: flex; align-items: center; justify-content: center;
+  flex-wrap: wrap; gap: 2rem 4rem;
+  border-top: 1px solid rgba(201,150,58,0.3);
+  border-bottom: 1px solid rgba(201,150,58,0.3);
+}
+.trust-item {
+  display: flex; align-items: center; gap: 10px;
+  color: var(--cream2);
+}
+.trust-icon { font-size: 1.4rem; }
+.trust-val {
+  font-family: 'Yeseva One', serif;
+  font-size: 1.4rem; color: var(--gold2); line-height: 1;
+}
+.trust-label { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--cream3); }
+.trust-divider { width: 1px; height: 36px; background: rgba(201,150,58,0.25); }
+@media (max-width: 600px) { .trust-divider { display: none; } }
+
+/* ══════════════════════════════════════════════════
+   MENU SECTION
+══════════════════════════════════════════════════ */
+#menu { background: var(--cream); }
+
+.menu-layout {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 2.5rem; align-items: start;
+}
+@media (max-width: 768px) {
+  .menu-layout { grid-template-columns: 1fr; }
+}
+
+/* Sidebar nav */
+.menu-sidebar {
+  position: sticky; top: 80px;
+  background: var(--maroon-deep);
+  border-radius: var(--r);
+  border: 1px solid var(--gold-border);
+  overflow: hidden;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+}
+@media (max-width: 768px) {
+  .menu-sidebar {
+    position: static;
+    display: flex; flex-wrap: nowrap;
+    overflow-x: auto; border-radius: 50px;
+    scrollbar-width: none; gap: 0;
+  }
+  .menu-sidebar::-webkit-scrollbar { display: none; }
+}
+
+.menu-sidebar-title {
+  padding: 1rem 1.2rem 0.6rem;
+  font-size: 0.58rem; font-weight: 700; letter-spacing: 0.3em;
+  text-transform: uppercase; color: var(--gold);
+  border-bottom: 1px solid var(--gold-border);
+}
+@media (max-width: 768px) { .menu-sidebar-title { display: none; } }
+
+.menu-cat-btn {
+  display: flex; align-items: center; gap: 8px;
+  width: 100%; padding: 0.75rem 1.2rem;
+  background: none; border: none; cursor: pointer;
+  font-family: 'Lato', sans-serif;
+  font-size: 0.8rem; font-weight: 700; letter-spacing: 0.05em;
+  color: var(--cream3); text-align: left;
+  transition: all 0.2s; border-left: 2px solid transparent;
+  white-space: nowrap;
+}
+.menu-cat-btn:hover { color: var(--gold2); background: rgba(201,150,58,0.08); }
+.menu-cat-btn.active {
+  color: var(--gold2); background: rgba(201,150,58,0.1);
+  border-left-color: var(--gold);
+}
+@media (max-width: 768px) {
+  .menu-cat-btn { padding: 0.6rem 1.2rem; border-left: none; border-bottom: 2px solid transparent; }
+  .menu-cat-btn.active { border-bottom-color: var(--gold); border-left: none; background: none; }
+}
+.cat-icon { font-size: 1rem; }
+.cat-count {
+  margin-left: auto; font-size: 0.62rem; font-weight: 700;
+  background: rgba(201,150,58,0.15); color: var(--gold);
+  border-radius: 50px; padding: 1px 7px;
+}
+@media (max-width: 768px) { .cat-count { display: none; } }
+
+/* Menu list */
+.menu-list { display: flex; flex-direction: column; gap: 0; }
+.menu-category { margin-bottom: 2.5rem; }
+.menu-cat-header {
+  display: flex; align-items: center; gap: 12px;
+  margin-bottom: 1rem; padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--gold-border);
+}
+.menu-cat-header-icon { font-size: 1.3rem; }
+.menu-cat-header-name {
+  font-family: 'Yeseva One', serif;
+  font-size: 1.2rem; color: var(--maroon); letter-spacing: 0.03em;
+}
+.menu-cat-header-count {
+  margin-left: auto; font-size: 0.65rem; font-weight: 700;
+  color: var(--cream4); letter-spacing: 0.1em;
+}
+
+/* List item */
+.menu-item {
+  display: flex; align-items: center; gap: 14px;
+  padding: 0.85rem 1rem;
+  border-radius: var(--r-sm);
+  transition: background 0.2s, transform 0.2s;
+  position: relative; cursor: default;
+  border-bottom: 1px solid rgba(201,150,58,0.07);
+}
+.menu-item:last-child { border-bottom: none; }
+.menu-item:hover { background: rgba(92,10,20,0.04); }
+
+/* Emoji dish icon */
+.mi-emoji {
+  width: 52px; height: 52px; flex-shrink: 0;
+  border-radius: var(--r-sm);
+  background: var(--cream2);
+  border: 1px solid var(--gold-border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.7rem;
+  opacity: 0; transform: scale(0.85);
+  transition: opacity 0.5s var(--ease-out), transform 0.5s var(--ease-out);
+}
+.mi-emoji.loaded { opacity: 1; transform: scale(1); }
+
+/* Veg/Non-veg dot */
+.mi-veg-dot {
+  width: 12px; height: 12px; flex-shrink: 0;
+  border-radius: 2px; border-width: 1.5px; border-style: solid;
+  position: relative;
+}
+.mi-veg-dot::after {
+  content: ''; position: absolute; inset: 2px;
+  border-radius: 50%;
+}
+.mi-veg-dot.veg { border-color: #2e7d32; }
+.mi-veg-dot.veg::after { background: #2e7d32; }
+.mi-veg-dot.nonveg { border-color: #c62828; }
+.mi-veg-dot.nonveg::after { background: #c62828; }
+
+.mi-body { flex: 1; min-width: 0; }
+.mi-name {
+  font-family: 'Philosopher', serif;
+  font-size: 0.95rem; font-weight: 700;
+  color: var(--ink); margin-bottom: 2px; line-height: 1.3;
+}
+.mi-desc {
+  font-size: 0.72rem; color: var(--cream4);
+  line-height: 1.5;
+  display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden;
+}
+
+.mi-right { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; flex-shrink: 0; }
+.mi-price {
+  font-family: 'Yeseva One', serif;
+  font-size: 1rem; color: var(--maroon); white-space: nowrap;
+}
+
+.mi-badge {
+  font-size: 0.57rem; font-weight: 700; letter-spacing: 0.08em;
+  text-transform: uppercase; padding: 2px 8px; border-radius: 50px;
+}
+.mi-badge.chef { background: var(--gold-dim); color: var(--gold); border: 1px solid var(--gold-border); }
+.mi-badge.popular { background: rgba(92,10,20,0.08); color: var(--maroon2); border: 1px solid rgba(92,10,20,0.2); }
+.mi-badge.new { background: rgba(46,125,50,0.1); color: #2e7d32; border: 1px solid rgba(46,125,50,0.25); }
+.mi-badge.spicy { background: rgba(198,40,40,0.08); color: #c62828; border: 1px solid rgba(198,40,40,0.2); }
+
+.mi-order-btn {
+  background: none; border: 1px solid var(--gold-border);
+  color: var(--gold); border-radius: var(--r-sm);
+  padding: 4px 12px; font-family: 'Lato', sans-serif;
+  font-size: 0.68rem; font-weight: 700; letter-spacing: 0.08em;
+  cursor: pointer; transition: all 0.2s; white-space: nowrap;
+}
+.mi-order-btn:hover { background: var(--gold); color: var(--maroon-deep); }
+
+/* Chef's Special Card — highlighted */
+.menu-item.chef-special {
+  background: linear-gradient(to right, rgba(92,10,20,0.05), transparent);
+  border: 1px solid rgba(201,150,58,0.2);
+  border-radius: var(--r);
+  padding: 1rem 1.1rem;
+  margin-bottom: 4px;
+}
+.menu-item.chef-special .mi-name { color: var(--maroon); font-size: 1rem; }
+.menu-item.chef-special .mi-price { color: var(--gold); font-size: 1.15rem; }
+.menu-item.chef-special .mi-emoji { background: rgba(201,150,58,0.12); border-color: rgba(201,150,58,0.4); font-size: 2rem; width: 60px; height: 60px; }
+
+/* ══════════════════════════════════════════════════
+   PEAK HOURS / LIVE STATUS
+══════════════════════════════════════════════════ */
+#peak-hours { background: var(--maroon-deep); padding: 4rem 5vw; }
+
+.peak-layout {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 2.5rem; align-items: start;
+}
+@media (max-width: 768px) { .peak-layout { grid-template-columns: 1fr; } }
+
+.peak-card {
+  background: rgba(201,150,58,0.07);
+  border: 1px solid var(--gold-border);
+  border-radius: var(--r-lg);
+  padding: 1.8rem 2rem; position: relative;
+  overflow: hidden;
+}
+.peak-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(to right, transparent, var(--gold), transparent);
+}
+
+.peak-title {
+  font-family: 'Yeseva One', serif;
+  font-size: 1.3rem; color: var(--gold2); margin-bottom: 0.5rem;
+  display: flex; align-items: center; gap: 10px;
+}
+.peak-desc { font-size: 0.82rem; color: var(--cream3); line-height: 1.7; margin-bottom: 1.3rem; }
+
+/* Live status indicator */
+.live-status {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 5px 14px; border-radius: 50px;
+  font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+}
+.live-status.open { background: rgba(46,125,50,0.2); color: #66bb6a; border: 1px solid rgba(46,125,50,0.35); }
+.live-status.closed { background: rgba(198,40,40,0.2); color: #ef5350; border: 1px solid rgba(198,40,40,0.3); }
+.live-status.busy { background: rgba(245,124,0,0.2); color: #ffa726; border: 1px solid rgba(245,124,0,0.3); }
+.status-dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; animation: blink 2s infinite; }
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+.wait-timeline { margin-top: 1.2rem; display: flex; flex-direction: column; gap: 8px; }
+.wait-row { display: flex; align-items: center; gap: 12px; }
+.wait-time-label { font-size: 0.72rem; font-weight: 700; color: var(--cream3); width: 100px; flex-shrink: 0; }
+.wait-bar-wrap { flex: 1; height: 8px; background: rgba(255,255,255,0.08); border-radius: 4px; overflow: hidden; }
+.wait-bar { height: 100%; border-radius: 4px; transition: width 1s var(--ease-out); }
+.wait-bar.low { background: #66bb6a; }
+.wait-bar.mid { background: #ffa726; }
+.wait-bar.high { background: #ef5350; }
+.wait-label { font-size: 0.65rem; color: var(--cream4); width: 55px; text-align: right; flex-shrink: 0; }
+
+.tip-box {
+  margin-top: 1.2rem; padding: 0.8rem 1rem;
+  background: rgba(201,150,58,0.1); border-left: 3px solid var(--gold);
+  border-radius: 0 var(--r-sm) var(--r-sm) 0;
+}
+.tip-box p { font-size: 0.78rem; color: var(--cream2); line-height: 1.6; }
+.tip-box strong { color: var(--gold2); }
+
+/* ══════════════════════════════════════════════════
+   POPULAR / FEATURED
+══════════════════════════════════════════════════ */
+#popular { background: var(--cream2); }
+
+.popular-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.5rem; margin-top: 2.5rem;
+}
+
+.pop-card {
+  background: var(--cream);
+  border: 1px solid var(--gold-border);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  transition: transform 0.35s var(--ease-spring), box-shadow 0.35s;
+  position: relative;
+}
+.pop-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 50px rgba(92,10,20,0.12);
+}
+
+.pop-card-img {
+  width: 100%; aspect-ratio: 4/3;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 5.5rem;
+  background: radial-gradient(ellipse at center, var(--cream2), var(--gold-pale));
+  position: relative;
+}
+.pop-card-img::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(to top, var(--cream) 0%, transparent 50%);
+}
+.pop-img-badge {
+  position: absolute; top: 12px; left: 12px; z-index: 1;
+  font-size: 0.6rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+  padding: 3px 10px; border-radius: 50px;
+  background: var(--gold); color: var(--maroon-deep);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+.pop-img-badge.red { background: var(--maroon); color: var(--gold2); }
+
+.pop-card-body { padding: 1.1rem 1.3rem 1.4rem; }
+.pop-cat { font-size: 0.6rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 4px; }
+.pop-name {
+  font-family: 'Philosopher', serif; font-size: 1.2rem; font-weight: 700;
+  color: var(--maroon); line-height: 1.2; margin-bottom: 5px;
+}
+.pop-desc { font-size: 0.75rem; color: var(--cream4); line-height: 1.6; margin-bottom: 0.9rem; }
+.pop-foot { display: flex; align-items: center; justify-content: space-between; }
+.pop-price { font-family: 'Yeseva One', serif; font-size: 1.2rem; color: var(--maroon2); }
+.pop-cta {
+  background: var(--maroon); color: var(--gold2);
+  border: none; border-radius: var(--r-sm);
+  padding: 6px 16px; font-family: 'Lato', sans-serif;
+  font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+  cursor: pointer; transition: all 0.2s;
+}
+.pop-cta:hover { background: var(--maroon2); }
+
+/* Chef Special pop card */
+.pop-card.chef-card {
+  border-color: rgba(201,150,58,0.5);
+  background: linear-gradient(135deg, var(--gold-pale), var(--cream));
+}
+.pop-card.chef-card::before {
+  content: ''; position: absolute; inset: 0; border-radius: var(--r-lg);
+  border: 2px solid transparent;
+  background: linear-gradient(var(--cream), var(--cream)) padding-box,
+    linear-gradient(135deg, var(--gold), var(--gold2), transparent) border-box;
+  pointer-events: none;
+}
+
+/* ══════════════════════════════════════════════════
+   REVIEWS
+══════════════════════════════════════════════════ */
+#reviews { background: var(--maroon-deep); }
+#reviews .section-title { color: var(--gold-pale); }
+#reviews .section-eyebrow { color: var(--gold); }
+
+.rating-showcase {
+  display: flex; align-items: center; justify-content: center; gap: 3rem;
+  flex-wrap: wrap; margin: 2rem 0 3rem;
+  padding: 2rem; background: rgba(201,150,58,0.07);
+  border: 1px solid var(--gold-border); border-radius: var(--r-lg);
+}
+.rating-main { text-align: center; }
+.rating-big {
+  font-family: 'Yeseva One', serif;
+  font-size: 5rem; color: var(--gold2); line-height: 1;
+}
+.rating-stars { color: var(--gold); font-size: 1.2rem; letter-spacing: 4px; margin: 4px 0; }
+.rating-count { font-size: 0.72rem; color: var(--cream3); letter-spacing: 0.1em; }
+.rating-badge {
+  font-size: 0.62rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase;
+  background: rgba(201,150,58,0.15); color: var(--gold2);
+  border: 1px solid var(--gold-border); border-radius: 4px;
+  padding: 3px 10px; margin-top: 6px; display: inline-block;
+}
+.rating-divider { width: 1px; height: 80px; background: var(--gold-border); }
+@media (max-width: 600px) { .rating-divider { display: none; } }
+.rating-breakdown { display: flex; flex-direction: column; gap: 5px; }
+.rb-row { display: flex; align-items: center; gap: 8px; }
+.rb-label { font-size: 0.68rem; color: var(--cream3); width: 30px; text-align: right; }
+.rb-bar { width: 120px; height: 6px; background: rgba(255,255,255,0.08); border-radius: 3px; overflow: hidden; }
+.rb-fill { height: 100%; background: var(--gold); border-radius: 3px; }
+.rb-count { font-size: 0.65rem; color: var(--cream4); width: 40px; }
+
+.reviews-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.2rem;
+}
+.review-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--gold-border);
+  border-radius: var(--r);
+  padding: 1.3rem 1.4rem; position: relative; overflow: hidden;
+  transition: transform 0.3s var(--ease-spring);
+}
+.review-card:hover { transform: translateY(-4px); }
+.review-card::before {
+  content: '"';
+  position: absolute; top: -12px; right: 14px;
+  font-family: 'Yeseva One', serif;
+  font-size: 7rem; color: rgba(201,150,58,0.06); line-height: 1; pointer-events: none;
+}
+.rc-stars { color: var(--gold); font-size: 0.7rem; letter-spacing: 3px; margin-bottom: 0.7rem; }
+.rc-text {
+  font-family: 'IM Fell English', serif; font-style: italic;
+  font-size: 0.92rem; color: var(--cream2); line-height: 1.7; margin-bottom: 1rem;
+}
+.rc-text strong { font-style: normal; color: var(--gold2); }
+.rc-footer { display: flex; align-items: center; gap: 10px; }
+.rc-avatar {
+  width: 34px; height: 34px; border-radius: 50%;
+  background: var(--maroon2); border: 1px solid var(--gold-border);
+  display: flex; align-items: center; justify-content: center; font-size: 0.9rem;
+}
+.rc-name { font-size: 0.78rem; font-weight: 700; color: var(--cream); }
+.rc-sub { font-size: 0.62rem; color: var(--cream4); margin-top: 1px; }
+.rc-g { margin-left: auto; font-size: 0.62rem; color: var(--cream4); }
+
+/* ══════════════════════════════════════════════════
+   LOCATION
+══════════════════════════════════════════════════ */
+#location { background: var(--cream); }
+
+.loc-layout {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center;
+}
+@media (max-width: 768px) { .loc-layout { grid-template-columns: 1fr; } }
+
+.loc-map-placeholder {
+  height: 320px; border-radius: var(--r-lg);
+  background: var(--maroon-deep);
+  border: 2px solid var(--gold-border);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 12px; position: relative; overflow: hidden;
+  text-decoration: none;
+  transition: border-color 0.3s;
+}
+.loc-map-placeholder:hover { border-color: var(--gold2); }
+.loc-map-placeholder::before {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    repeating-linear-gradient(0deg, rgba(201,150,58,0.04) 1px, transparent 1px, transparent 40px),
+    repeating-linear-gradient(90deg, rgba(201,150,58,0.04) 1px, transparent 1px, transparent 40px);
+}
+.loc-map-pin { font-size: 3.5rem; position: relative; z-index: 1; }
+.loc-map-text {
+  font-family: 'Philosopher', serif; font-weight: 700;
+  font-size: 1rem; color: var(--gold2); text-align: center;
+  position: relative; z-index: 1; padding: 0 1rem;
+}
+.loc-map-sub {
+  font-size: 0.7rem; color: var(--cream3); position: relative; z-index: 1;
+  letter-spacing: 0.05em; text-align: center;
+}
+.loc-map-btn {
+  position: relative; z-index: 1;
+  background: var(--gold); color: var(--maroon-deep);
+  border: none; border-radius: var(--r-sm); padding: 8px 20px;
+  font-family: 'Lato', sans-serif; font-size: 0.72rem; font-weight: 700;
+  letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer;
+  margin-top: 4px; transition: background 0.2s;
+}
+.loc-map-btn:hover { background: var(--gold2); }
+
+.loc-info { display: flex; flex-direction: column; gap: 1.2rem; }
+.loc-info-card {
+  display: flex; align-items: flex-start; gap: 14px;
+  padding: 1rem 1.2rem; border-radius: var(--r);
+  background: var(--cream2); border: 1px solid var(--gold-border);
+  transition: border-color 0.2s;
+}
+.loc-info-card:hover { border-color: var(--gold); }
+.loc-icon { font-size: 1.5rem; flex-shrink: 0; margin-top: 2px; }
+.loc-label { font-size: 0.62rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 3px; }
+.loc-val { font-family: 'Philosopher', serif; font-size: 0.95rem; font-weight: 700; color: var(--ink); line-height: 1.4; }
+.loc-val a { color: var(--maroon); text-decoration: none; }
+.loc-val a:hover { text-decoration: underline; }
+.loc-sub { font-size: 0.72rem; color: var(--cream4); margin-top: 2px; }
+
+.valet-badge {
+  display: inline-flex; align-items: center; gap: 5px;
+  background: var(--gold-dim); color: var(--gold);
+  border: 1px solid var(--gold-border); border-radius: 50px;
+  padding: 3px 10px; font-size: 0.62rem; font-weight: 700;
+  letter-spacing: 0.08em; text-transform: uppercase; margin-top: 5px;
+}
+
+/* ══════════════════════════════════════════════════
+   ORDER CTA STRIP
+══════════════════════════════════════════════════ */
+#order-strip {
+  background: var(--maroon);
+  padding: 3rem 5vw;
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 1.5rem;
+  border-top: 1px solid rgba(201,150,58,0.3);
+  border-bottom: 1px solid rgba(201,150,58,0.3);
+}
+.order-strip-text { }
+.order-strip-title {
+  font-family: 'Yeseva One', serif;
+  font-size: clamp(1.4rem, 3vw, 2rem); color: var(--gold-pale);
+  margin-bottom: 4px;
+}
+.order-strip-sub { font-size: 0.82rem; color: var(--cream3); }
+.order-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+.delivery-cta {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 0.75rem 1.6rem; border-radius: var(--r-sm);
+  font-family: 'Lato', sans-serif;
+  font-size: 0.8rem; font-weight: 700;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  text-decoration: none; transition: all 0.25s; cursor: pointer; border: none;
+}
+.delivery-cta.swiggy { background: #fc8019; color: white; }
+.delivery-cta.swiggy:hover { background: #e87317; transform: translateY(-2px); }
+.delivery-cta.zomato { background: #e23744; color: white; }
+.delivery-cta.zomato:hover { background: #cc2f3c; transform: translateY(-2px); }
+.delivery-cta.call { background: var(--gold); color: var(--maroon-deep); }
+.delivery-cta.call:hover { background: var(--gold2); transform: translateY(-2px); }
+
+/* ══════════════════════════════════════════════════
+   FOOTER
+══════════════════════════════════════════════════ */
+footer {
+  background: var(--maroon-deep);
+  border-top: 1px solid var(--gold-border);
+  padding: 3.5rem 5vw 6rem;
+}
+.footer-grid {
+  display: grid; grid-template-columns: 2fr 1fr 1fr;
+  gap: 3rem; margin-bottom: 2.5rem;
+}
+@media (max-width: 720px) { .footer-grid { grid-template-columns: 1fr; gap: 2rem; } }
+
+.footer-brand-name {
+  font-family: 'Yeseva One', serif;
+  font-size: 1.6rem; color: var(--gold2); letter-spacing: 0.04em;
+  margin-bottom: 2px;
+}
+.footer-brand-tel { font-size: 0.75rem; color: var(--gold); letter-spacing: 0.08em; margin-bottom: 0.8rem; }
+.footer-desc { font-size: 0.78rem; color: var(--cream4); line-height: 1.7; max-width: 280px; }
+.footer-col-title {
+  font-size: 0.62rem; font-weight: 700; letter-spacing: 0.25em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 1rem;
+}
+.footer-links { display: flex; flex-direction: column; gap: 0.5rem; }
+.footer-links a {
+  font-size: 0.78rem; color: var(--cream4); text-decoration: none; transition: color 0.2s;
+}
+.footer-links a:hover { color: var(--gold2); }
+.footer-bottom {
+  border-top: 1px solid var(--gold-border); padding-top: 1.5rem;
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem;
+  font-size: 0.7rem; color: var(--cream4);
+}
+.footer-socials { display: flex; gap: 10px; }
+.social-btn {
+  width: 34px; height: 34px; border-radius: var(--r-sm);
+  background: rgba(201,150,58,0.08); border: 1px solid var(--gold-border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.85rem; text-decoration: none; cursor: pointer; transition: all 0.2s;
+}
+.social-btn:hover { background: rgba(201,150,58,0.2); transform: translateY(-2px); }
+
+/* ══════════════════════════════════════════════════
+   BOTTOM TAB BAR (Mobile)
+══════════════════════════════════════════════════ */
+.bottom-tab-bar {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 600;
+  background: rgba(58,5,9,0.97);
+  backdrop-filter: blur(16px);
+  border-top: 1px solid var(--gold-border);
+  display: none;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 0.6rem 0 0.8rem;
+  padding-bottom: calc(0.8rem + env(safe-area-inset-bottom));
+}
+@media (max-width: 768px) { .bottom-tab-bar { display: grid; } }
+footer { padding-bottom: calc(6rem + env(safe-area-inset-bottom)); }
+
+.tab-btn {
+  display: flex; flex-direction: column; align-items: center; gap: 3px;
+  background: none; border: none; cursor: pointer;
+  text-decoration: none; transition: all 0.2s;
+  padding: 0 4px;
+}
+.tab-btn:hover .tab-icon, .tab-btn.active .tab-icon { transform: translateY(-2px); }
+.tab-icon { font-size: 1.3rem; transition: transform 0.2s; }
+.tab-label {
+  font-size: 0.58rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--cream3); transition: color 0.2s;
+}
+.tab-btn:hover .tab-label, .tab-btn.active .tab-label { color: var(--gold2); }
+.tab-btn.active .tab-label { color: var(--gold2); }
+
+/* ══════════════════════════════════════════════════
+   UTILITY
+══════════════════════════════════════════════════ */
+@media (max-width: 768px) {
+  section:not(#hero) { padding: 4rem 5vw; }
+  #trust-bar { gap: 1.5rem 2rem; }
+}
+
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
+</style>
+</head>
+
+<body>
+
+<!-- ════════════════════════════════════════════════
+     NAVIGATION
+════════════════════════════════════════════════ -->
+<nav id="nav">
+  <a href="#" class="nav-logo">
+    <span class="nav-logo-main">Mayabazar</span>
+    <span class="nav-logo-telugu">మాయా బజార్ రెస్టారెంట్</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#popular">Popular</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#peak-hours">Wait Times</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#location">Location</a></li>
+  </ul>
+  <button class="nav-cta" onclick="document.getElementById('order-strip').scrollIntoView({behavior:'smooth'})">Order Now</button>
+</nav>
+
+<!-- ════════════════════════════════════════════════
+     HERO
+════════════════════════════════════════════════ -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-pattern"></div>
+
+  <!-- Filmstrip top & bottom -->
+  <div class="hero-filmstrip top">
+    <div class="filmstrip-holes" id="fs-top"></div>
+  </div>
+  <div class="hero-filmstrip bottom">
+    <div class="filmstrip-holes" id="fs-bot"></div>
+  </div>
+
+  <div class="hero-oval"></div>
+
+  <!-- Corner ornaments -->
+  <div class="hero-corner tl">
+    <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M10 70 L10 10 L70 10" stroke="#c9963a" stroke-width="1.5" opacity="0.6"/>
+      <circle cx="10" cy="10" r="4" fill="none" stroke="#c9963a" stroke-width="1" opacity="0.6"/>
+      <path d="M20 10 Q10 10 10 20" stroke="#c9963a" stroke-width="0.8" opacity="0.4"/>
+      <circle cx="10" cy="40" r="2" fill="#c9963a" opacity="0.3"/>
+      <circle cx="40" cy="10" r="2" fill="#c9963a" opacity="0.3"/>
+    </svg>
+  </div>
+  <div class="hero-corner tr">
+    <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M10 70 L10 10 L70 10" stroke="#c9963a" stroke-width="1.5" opacity="0.6"/>
+      <circle cx="10" cy="10" r="4" fill="none" stroke="#c9963a" stroke-width="1" opacity="0.6"/>
+      <path d="M20 10 Q10 10 10 20" stroke="#c9963a" stroke-width="0.8" opacity="0.4"/>
+      <circle cx="10" cy="40" r="2" fill="#c9963a" opacity="0.3"/>
+      <circle cx="40" cy="10" r="2" fill="#c9963a" opacity="0.3"/>
+    </svg>
+  </div>
+  <div class="hero-corner bl">
+    <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M10 70 L10 10 L70 10" stroke="#c9963a" stroke-width="1.5" opacity="0.6"/>
+      <circle cx="10" cy="10" r="4" fill="none" stroke="#c9963a" stroke-width="1" opacity="0.6"/>
+    </svg>
+  </div>
+  <div class="hero-corner br">
+    <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M10 70 L10 10 L70 10" stroke="#c9963a" stroke-width="1.5" opacity="0.6"/>
+      <circle cx="10" cy="10" r="4" fill="none" stroke="#c9963a" stroke-width="1" opacity="0.6"/>
+    </svg>
+  </div>
+
+  <!-- Floating legacy badge -->
+  <div class="hero-badge">
+    <div class="badge-circle">
+      <span class="badge-since">A Legend</span>
+      <span class="badge-name">Since Decades</span>
+      <span class="badge-sub">Karkhana, Sec'bad</span>
+    </div>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-sup">
+      <span class="hero-sup-line"></span>
+      <span class="hero-sup-text">A Culinary Legacy · Secunderabad</span>
+      <span class="hero-sup-line"></span>
+    </div>
+
+    <h1 class="hero-title">
+      Mayabazar
+      <span class="hero-title-telugu">మాయా బజార్</span>
+    </h1>
+
+    <p class="hero-tagline">
+      Where every meal is a memory. Legendary North Indian &amp; Chinese cuisine,<br>
+      served with generous heart &amp; timeless flavour.
+    </p>
+
+    <div class="hero-actions">
+      <button class="btn-royal" onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})">
+        <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+        View Full Menu
+      </button>
+      <button class="btn-outline" onclick="document.getElementById('order-strip').scrollIntoView({behavior:'smooth'})">
+        <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+        Order Now
+      </button>
+    </div>
+
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <span class="hero-stat-num">4.1★</span>
+        <span class="hero-stat-label">Google Rating</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-num">12,900+</span>
+        <span class="hero-stat-label">Reviews</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-num">100%</span>
+        <span class="hero-stat-label">Value for Money</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-num">Karkhana</span>
+        <span class="hero-stat-label">Secunderabad</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════
+     TRUST BAR
+════════════════════════════════════════════════ -->
+<div id="trust-bar">
+  <div class="trust-item">
+    <div class="trust-icon">⭐</div>
+    <div>
+      <div class="trust-val">4.1</div>
+      <div class="trust-label">Google Stars</div>
+    </div>
+  </div>
+  <div class="trust-divider"></div>
+  <div class="trust-item">
+    <div class="trust-icon">💬</div>
+    <div>
+      <div class="trust-val">12,900+</div>
+      <div class="trust-label">Reviews</div>
+    </div>
+  </div>
+  <div class="trust-divider"></div>
+  <div class="trust-item">
+    <div class="trust-icon">🍛</div>
+    <div>
+      <div class="trust-val">200+</div>
+      <div class="trust-label">Menu Items</div>
+    </div>
+  </div>
+  <div class="trust-divider"></div>
+  <div class="trust-item">
+    <div class="trust-icon">🅿️</div>
+    <div>
+      <div class="trust-val">Valet</div>
+      <div class="trust-label">Parking Available</div>
+    </div>
+  </div>
+  <div class="trust-divider"></div>
+  <div class="trust-item">
+    <div class="trust-icon">🕐</div>
+    <div>
+      <div class="trust-val">12pm–11pm</div>
+      <div class="trust-label">Open Daily</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════
+     POPULAR DISHES
+════════════════════════════════════════════════ -->
+<section id="popular">
+  <div class="section-head reveal">
+    <span class="section-eyebrow">✦ Crowd Favourites ✦</span>
+    <h2 class="section-title">The Dishes that Built<br>Our <em>Legacy</em></h2>
+  </div>
+  <div class="divider-ornament reveal"><span>✦ ✦ ✦</span></div>
+
+  <div class="popular-grid">
+    <div class="pop-card chef-card reveal">
+      <div class="pop-card-img">
+        🍲
+        <div class="pop-img-badge">👨‍🍳 Chef's Special</div>
+      </div>
+      <div class="pop-card-body">
+        <div class="pop-cat">Biryani · Non-Veg</div>
+        <div class="pop-name">Special Chicken Biryani</div>
+        <div class="pop-desc">Our crown jewel — slow-cooked dum biryani with aged basmati, saffron, and a secret spice blend passed down through generations.</div>
+        <div class="pop-foot">
+          <span class="pop-price">₹ 280</span>
+          <button class="pop-cta" onclick="document.getElementById('order-strip').scrollIntoView({behavior:'smooth'})">Order Now</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="pop-card reveal reveal-delay-1">
+      <div class="pop-card-img">🍜</div>
+      <div class="pop-card-body">
+        <div class="pop-cat">Chinese · Soup</div>
+        <div class="pop-name">Manchow Soup</div>
+        <div class="pop-desc">Hot, spicy, and deeply comforting. Our Manchow soup with crispy noodles has kept regulars coming back for decades.</div>
+        <div class="pop-foot">
+          <span class="pop-price">₹ 120</span>
+          <button class="pop-cta" onclick="document.getElementById('order-strip').scrollIntoView({behavior:'smooth'})">Order Now</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="pop-card reveal reveal-delay-2">
+      <div class="pop-card-img">🍗</div>
+      <div class="pop-card-body">
+        <div class="pop-cat">Tandoor · Starter</div>
+        <div class="pop-name">Chicken Tikka</div>
+        <div class="pop-desc">Marinated overnight in yoghurt and our house masala, then char-grilled to perfection in the tandoor. Smoky, juicy, unforgettable.</div>
+        <div class="pop-foot">
+          <span class="pop-price">₹ 240</span>
+          <button class="pop-cta" onclick="document.getElementById('order-strip').scrollIntoView({behavior:'smooth'})">Order Now</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="pop-card reveal">
+      <div class="pop-card-img">🫓</div>
+      <div class="pop-card-body">
+        <div class="pop-cat">Breads · Veg</div>
+        <div class="pop-name">Butter Naan with Paneer Curry</div>
+        <div class="pop-desc">Freshly pulled naan glazed with salted butter, served with rich and creamy Shahi Paneer. The classic duo that never fails.</div>
+        <div class="pop-foot">
+          <span class="pop-price">₹ 180</span>
+          <button class="pop-cta" onclick="document.getElementById('order-strip').scrollIntoView({behavior:'smooth'})">Order Now</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="pop-card reveal reveal-delay-1">
+      <div class="pop-card-img">🍚<div class="pop-img-badge red">Best Seller</div></div>
+      <div class="pop-card-body">
+        <div class="pop-cat">Rice · Non-Veg</div>
+        <div class="pop-name">Chicken Fried Rice</div>
+        <div class="pop-desc">Wok-tossed rice with tender chicken pieces, spring onions and soy. A classic Indo-Chinese staple done right, every single time.</div>
+        <div class="pop-foot">
+          <span class="pop-price">₹ 200</span>
+          <button class="pop-cta" onclick="document.getElementById('order-strip').scrollIntoView({behavior:'smooth'})">Order Now</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="pop-card reveal reveal-delay-2">
+      <div class="pop-card-img">🍛</div>
+      <div class="pop-card-body">
+        <div class="pop-cat">Gravies · Veg</div>
+        <div class="pop-name">Dal Makhani</div>
+        <div class="pop-desc">Simmered for hours on low heat — silky black lentils in a buttery tomato cream gravy. The soul of North Indian cuisine.</div>
+        <div class="pop-foot">
+          <span class="pop-price">₹ 160</span>
+          <button class="pop-cta" onclick="document.getElementById('order-strip').scrollIntoView({behavior:'smooth'})">Order Now</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════
+     FULL MENU (LIST VIEW)
+════════════════════════════════════════════════ -->
+<section id="menu">
+  <div class="section-head reveal">
+    <span class="section-eyebrow">✦ Our Menu ✦</span>
+    <h2 class="section-title">Full <em>Menu</em></h2>
+  </div>
+  <div class="divider-ornament reveal"><span>✦ ✦ ✦</span></div>
+
+  <div class="menu-layout reveal">
+    <!-- Category sidebar -->
+    <div class="menu-sidebar">
+      <div class="menu-sidebar-title">Categories</div>
+      <button class="menu-cat-btn active" onclick="showCat('biryani', this)"><span class="cat-icon">🍲</span> Biryani <span class="cat-count">8</span></button>
+      <button class="menu-cat-btn" onclick="showCat('starters', this)"><span class="cat-icon">🍗</span> Starters <span class="cat-count">14</span></button>
+      <button class="menu-cat-btn" onclick="showCat('chinese', this)"><span class="cat-icon">🍜</span> Chinese <span class="cat-count">22</span></button>
+      <button class="menu-cat-btn" onclick="showCat('north-indian', this)"><span class="cat-icon">🍛</span> North Indian <span class="cat-count">18</span></button>
+      <button class="menu-cat-btn" onclick="showCat('breads', this)"><span class="cat-icon">🫓</span> Breads <span class="cat-count">10</span></button>
+      <button class="menu-cat-btn" onclick="showCat('rice', this)"><span class="cat-icon">🍚</span> Rice & Noodles <span class="cat-count">12</span></button>
+      <button class="menu-cat-btn" onclick="showCat('desserts', this)"><span class="cat-icon">🍮</span> Desserts <span class="cat-count">8</span></button>
+      <button class="menu-cat-btn" onclick="showCat('drinks', this)"><span class="cat-icon">🥤</span> Drinks <span class="cat-count">10</span></button>
+    </div>
+
+    <!-- Menu list content -->
+    <div class="menu-list" id="menu-list">
+
+      <!-- BIRYANI -->
+      <div class="menu-category" data-cat="biryani" id="cat-biryani">
+        <div class="menu-cat-header">
+          <span class="menu-cat-header-icon">🍲</span>
+          <span class="menu-cat-header-name">Biryani</span>
+          <span class="menu-cat-header-count">8 items</span>
+        </div>
+
+        <div class="menu-item chef-special">
+          <div class="mi-emoji loaded">🍲</div>
+          <div class="mi-veg-dot nonveg"></div>
+          <div class="mi-body">
+            <div class="mi-name">Special Chicken Biryani</div>
+            <div class="mi-desc">Dum-cooked with aged basmati, saffron & secret spice blend. Served with raita & salan.</div>
+          </div>
+          <div class="mi-right">
+            <span class="mi-price">₹ 280</span>
+            <span class="mi-badge chef">👨‍🍳 Chef's Special</span>
+            <button class="mi-order-btn" onclick="document.getElementById('order-strip').scrollIntoView({behavior:'smooth'})">Order</button>
+          </div>
+        </div>
+
+        <div class="menu-item">
+          <div class="mi-emoji">🍚</div>
+          <div class="mi-veg-dot nonveg"></div>
+          <div class="mi-body">
+            <div class="mi-name">Chicken Biryani</div>
+            <div class="mi-desc">Classic Hyderabadi-style with whole spices and tender chicken.</div>
+          </div>
+          <div class="mi-right">
+            <span class="mi-price">₹ 220</span>
+            <span class="mi-badge popular">Popular</span>
+          </div>
+        </div>
+
+        <div class="menu-item">
+          <div class="mi-emoji">🥩</div>
+          <div class="mi-veg-dot nonveg"></div>
+          <div class="mi-body">
+            <div class="mi-name">Mutton Biryani</div>
+            <div class="mi-desc">Slow-cooked mutton pieces with aged basmati. Rich, indulgent & aromatic.</div>
+          </div>
+          <div class="mi-right">
+            <span class="mi-price">₹ 320</span>
+            <span class="mi-badge popular">Popular</span>
+          </div>
+        </div>
+
+        <div class="menu-item">
+          <div class="mi-emoji">🦐</div>
+          <div class="mi-veg-dot nonveg"></div>
+          <div class="mi-body">
+            <div class="mi-name">Prawn Biryani</div>
+            <div class="mi-desc">Juicy tiger prawns layered with fragrant basmati. Coastal flavours with Hyderabadi soul.</div>
+          </div>
+          <div class="mi-right">
+            <span class="mi-price">₹ 340</span>
+            <span class="mi-badge new">Try It</span>
+          </div>
+        </div>
+
+        <div class="menu-item">
+          <div class="mi-emoji">🌿</div>
+          <div class="mi-veg-dot veg"></div>
+          <div class="mi-body">
+            <div class="mi-name">Veg Biryani</div>
+            <div class="mi-desc">Garden-fresh vegetables layered in dum biryani. Rich and satisfying.</div>
+          </div>
+          <div class="mi-right">
+            <span class="mi-price">₹ 180</span>
+          </div>
+        </div>
+
+        <div class="menu-item">
+          <div class="mi-emoji">🧅</div>
+          <div class="mi-veg-dot veg"></div>
+          <div class="mi-body">
+            <div class="mi-name">Paneer Biryani</div>
+            <div class="mi-desc">Soft paneer cubes marinated in yoghurt and spices, dum-cooked with basmati.</div>
+          </div>
+          <div class="mi-right">
+            <span class="mi-price">₹ 220</span>
+          </div>
+        </div>
+
+        <div class="menu-item">
+          <div class="mi-emoji">🍳</div>
+          <div class="mi-veg-dot nonveg"></div>
+          <div class="mi-body">
+            <div class="mi-name">Egg Biryani</div>
+            <div class="mi-desc">Spiced whole eggs with basmati. Simple, satisfying, value for money.</div>
+          </div>
+          <div class="mi-right">
+            <span class="mi-price">₹ 160</span>
+            <span class="mi-badge popular">Budget Pick</span>
+          </div>
+        </div>
+
+        <div class="menu-item">
+          <div class="mi-emoji">🫕</div>
+          <div class="mi-veg-dot nonveg"></div>
+          <div class="mi-body">
+            <div class="mi-name">Family Biryani (4 Persons)</div>
+            <div class="mi-desc">Large portion family biryani — serves 4 generously. Best value for groups!</div>
+          </div>
+          <div class="mi-right">
+            <span class="mi-price">₹ 850</span>
+            <span class="mi-badge popular">Best Value</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- STARTERS -->
+      <div class="menu-category" data-cat="starters" id="cat-starters" style="display:none">
+        <div class="menu-cat-header">
+          <span class="menu-cat-header-icon">🍗</span>
+          <span class="menu-cat-header-name">Starters</span>
+          <span class="menu-cat-header-count">14 items</span>
+        </div>
+        <div class="menu-item chef-special">
+          <div class="mi-emoji loaded">🍗</div>
+          <div class="mi-veg-dot nonveg"></div>
+          <div class="mi-body">
+            <div class="mi-name">Chicken Tikka</div>
+            <div class="mi-desc">Overnight-marinated, char-grilled in tandoor. Smoky, juicy, legendary.</div>
+          </div>
+          <div class="mi-right">
+            <span class="mi-price">₹ 240</span>
+            <span class="mi-badge chef">Must Try</span>
+          </div>
+        </div>
+        <div class="menu-item">
+          <div class="mi-emoji">🧆</div>
+          <div class="mi-veg-dot veg"></div>
+          <div class="mi-body"><div class="mi-name">Paneer Tikka</div><div class="mi-desc">Marinated cottage cheese grilled in tandoor. Vegetarian's delight.</div></div>
+          <div class="mi-right"><span class="mi-price">₹ 200</span><span class="mi-badge popular">Popular</span></div>
+        </div>
+        <div class="menu-item">
+          <div class="mi-emoji">🌶️</div>
+          <div class="mi-veg-dot nonveg"></div>
+          <div class="mi-body"><div class="mi-name">Chicken 65</div><div class="mi-desc">Deep-fried spicy Andhra-style chicken. Fiery, crispy and addictive.</div></div>
+          <div class="mi-right"><span class="mi-price">₹ 220</span><span class="mi-badge spicy">🔥 Spicy</span></div>
+        </div>
+        <div class="menu-item">
+          <div class="mi-emoji">🦴</div>
+          <div class="mi-veg-dot nonveg"></div>
+          <div class="mi-body"><div class="mi-name">Chicken Lollipop (6 pcs)</div><div class="mi-desc">French-trimmed wings in tangy sauce. A crowd favourite at every table.</div></div>
+          <div class="mi-right"><span class="mi-price">₹ 260</span><span class="mi-badge popular">Crowd Fav</span></div>
+        </div>
+        <div class="menu-item">
+          <div class="mi-emoji">🧅</div>
+          <div class="mi-veg-dot veg"></div>
+          <div class="mi-body"><div class="mi-name">Onion Bhaji</div><div class="mi-desc">Crispy fried onion fritters with mint chutney. Street food perfection.</div></div>
+          <div class="mi-right"><span class="mi-price">₹ 80</span><span class="mi-badge popular">Budget</span></div>
+        </div>
+        <div class="menu-item">
+          <div class="mi-emoji">🥩</div>
+          <div class="mi-veg-dot nonveg"></div>
+          <div class="mi-body"><div class="mi-name">Seekh Kebab (4 pcs)</div><div class="mi-desc">Hand-rolled minced lamb kebabs grilled over charcoal. Smoky and irresistible.</div></div>
+          <div class="mi-right"><span class="mi-price">₹ 260</span></div>
+        </div>
+      </div>
+
+      <!-- CHINESE -->
+      <div class="menu-category" data-cat="chinese" id="cat-chinese" style="display:none">
+        <div class="menu-cat-header">
+          <span class="menu-cat-header-icon">🍜</span>
+          <span class="menu-cat-header-name">Chinese</span>
+          <span class="menu-cat-header-count">22 items</span>
+        </div>
+        <div class="menu-item chef-special">
+          <div class="mi-emoji loaded">🍜</div>
+          <div class="mi-veg-dot nonveg"></div>
+          <div class="mi-body"><div class="mi-name">Manchow Soup</div><div class="mi-desc">Spicy, hot broth with vegetables, egg & crispy noodles on top. Iconic comfort.</div></div>
+          <div class="mi-right"><span class="mi-price">₹ 120</span><span class="mi-badge chef">Must Order</span></div>
+        </div>
+        <div class="menu-item">
+          <div class="mi-emoji">🥡</div>
+          <div class="mi-veg-dot veg"></div>
+          <div class="mi-body"><div class="mi-name">Veg Manchurian Gravy</div><div class="mi-desc">Crispy balls in a thick, spiced Manchurian sauce. Classic Indo-Chinese.</div></div>
+          <div class="mi-right"><span class="mi-price">₹ 160</span><span class="mi-badge popular">Popular</span></div>
+        </div>
+        <div class="menu-item">
+          <div class="mi-emoji">🍗</div>
+          <div class="mi-veg-dot nonveg"></div>
+          <div class="mi-body"><div class="mi-name">Chicken Manchurian Dry</div><div class="mi-desc">Crispy chicken tossed in tangy soy-garlic Manchurian sauce.</div></div>
+          <div class="mi-right"><span class="mi-price">₹ 200</span></div>
+        </div>
+        <div class="menu-item">
+          <div class="mi-emoji">🍝</div>
+          <div class="mi-veg-dot nonveg"></div>
+          <div class="mi-body"><div class="mi-name">Chicken Hakka Noodles</div><div class="mi-desc">Wok-tossed noodles with shredded chicken, peppers and soy. A staple.</div></div>
+          <div class="mi-right"><span class="mi-price">₹ 180</span><span class="mi-badge popular">Popular</span></div>
+        </div>
+        <div class="menu-item">
+          <div class="mi-emoji">🌶️</div>
+          <div class="mi-veg-dot nonveg"></div>
+          <div class="mi-body"><div class="mi-name">Chilli Chicken Dry</div><div class="mi-desc">Indo-Chinese classic — crispy chicken tossed with green chillies and onions.</div></div>
+          <div class="mi-right"><span class="mi-price">₹ 210</span><span class="mi-badge spicy">🔥 Hot</span></div>
+        </div>
+      </div>
+
+      <!-- NORTH INDIAN -->
+      <div class="menu-category" data-cat="north-indian" id="cat-north-indian" style="display:none">
+        <div class="menu-cat-header">
+          <span class="menu-cat-header-icon">🍛</span>
+          <span class="menu-cat-header-name">North Indian Gravies</span>
+          <span class="menu-cat-header-count">18 items</span>
+        </div>
+        <div class="menu-item chef-special">
+          <div class="mi-emoji loaded">🧀</div>
+          <div class="mi-veg-dot veg"></div>
+          <div class="mi-body"><div class="mi-name">Paneer Butter Masala</div><div class="mi-desc">Rich tomato-cashew gravy with soft paneer. The quintessential North Indian curry.</div></div>
+          <div class="mi-right"><span class="mi-price">₹ 200</span><span class="mi-badge popular">Most Ordered</span></div>
+        </div>
+        <div class="menu-item">
+          <div class="mi-emoji">🍲</div>
+          <div class="mi-veg-dot veg"></div>
+          <div class="mi-body"><div class="mi-name">Dal Makhani</div><div class="mi-desc">Simmered overnight — black lentils, butter, cream. The soul of Punjabi cooking.</div></div>
+          <div class="mi-right"><span class="mi-price">₹ 160</span><span class="mi-badge popular">Legacy Dish</span></div>
+        </div>
+        <div class="menu-item">
+          <div class="mi-emoji">🐓</div>
+          <div class="mi-veg-dot nonveg"></div>
+          <div class="mi-body"><div class="mi-name">Butter Chicken</div><div class="mi-desc">Creamy, mildly-spiced tomato butter gravy with tender chicken. An all-time classic.</div></div>
+          <div class="mi-right"><span class="mi-price">₹ 240</span></div>
+        </div>
+        <div class="menu-item">
+          <div class="mi-emoji">🥩</div>
+          <div class="mi-veg-dot nonveg"></div>
+          <div class="mi-body"><div class="mi-name">Mutton Rogan Josh</div><div class="mi-desc">Kashmiri-style braised mutton in aromatic whole-spice gravy. Bold and complex.</div></div>
+          <div class="mi-right"><span class="mi-price">₹ 300</span></div>
+        </div>
+        <div class="menu-item">
+          <div class="mi-emoji">🫘</div>
+          <div class="mi-veg-dot veg"></div>
+          <div class="mi-body"><div class="mi-name">Rajma Masala</div><div class="mi-desc">Hearty red kidney beans in thick tomato-onion gravy. Pure comfort food.</div></div>
+          <div class="mi-right"><span class="mi-price">₹ 150</span><span class="mi-badge popular">Value Pick</span></div>
+        </div>
+      </div>
+
+      <!-- BREADS -->
+      <div class="menu-category" data-cat="breads" id="cat-breads" style="display:none">
+        <div class="menu-cat-header">
+          <span class="menu-cat-header-icon">🫓</span>
+          <span class="menu-cat-header-name">Breads from Tandoor</span>
+          <span class="menu-cat-header-count">10 items</span>
+        </div>
+        <div class="menu-item chef-special">
+          <div class="mi-emoji loaded">🫓</div>
+          <div class="mi-veg-dot veg"></div>
+          <div class="mi-body"><div class="mi-name">Butter Naan</div><div class="mi-desc">Pulled from the tandoor, brushed with salted butter. Pairs perfectly with any curry.</div></div>
+          <div class="mi-right"><span class="mi-price">₹ 40</span><span class="mi-badge chef">Best Pair</span></div>
+        </div>
+        <div class="menu-item">
+          <div class="mi-emoji">🥙</div>
+          <div class="mi-veg-dot veg"></div>
+          <div class="mi-body"><div class="mi-name">Tandoori Roti</div><div class="mi-desc">Whole wheat roti baked in the tandoor. Light, nutritious and authentic.</div></div>
+          <div class="mi-right"><span class="mi-price">₹ 25</span></div>
+        </div>
+        <div class="menu-item">
+          <div class="mi-emoji">🧅</div>
+          <div class="mi-veg-dot veg"></div>
+          <div class="mi-body"><div class="mi-name">Garlic Naan</div><div class="mi-desc">Butter naan topped with roasted garlic and coriander. Fragrant and rich.</div></div>
+          <div class="mi-right"><span class="mi-price">₹ 50</span><span class="mi-badge popular">Popular</span></div>
+        </div>
+        <div class="menu-item">
+          <div class="mi-emoji">🫓</div>
+          <div class="mi-veg-dot nonveg"></div>
+          <div class="mi-body"><div class="mi-name">Keema Naan</div><div class="mi-desc">Naan stuffed with spiced minced meat. A hearty meal in itself.</div></div>
+          <div class="mi-right"><span class="mi-price">₹ 90</span></div>
+        </div>
+        <div class="menu-item">
+          <div class="mi-emoji">🧀</div>
+          <div class="mi-veg-dot veg"></div>
+          <div class="mi-body"><div class="mi-name">Cheese Naan</div><div class="mi-desc">Stuffed with melted cheese blend. Kids' absolute favourite.</div></div>
+          <div class="mi-right"><span class="mi-price">₹ 80</span><span class="mi-badge new">Kids Fav</span></div>
+        </div>
+      </div>
+
+      <!-- RICE & NOODLES -->
+      <div class="menu-category" data-cat="rice" id="cat-rice" style="display:none">
+        <div class="menu-cat-header">
+          <span class="menu-cat-header-icon">🍚</span>
+          <span class="menu-cat-header-name">Rice & Noodles</span>
+          <span class="menu-cat-header-count">12 items</span>
+        </div>
+        <div class="menu-item chef-special">
+          <div class="mi-emoji loaded">🍚</div>
+          <div class="mi-veg-dot nonveg"></div>
+          <div class="mi-body"><div class="mi-name">Chicken Fried Rice</div><div class="mi-desc">Wok-tossed with egg, spring onion and soy. The ultimate comfort plate.</div></div>
+          <div class="mi-right"><span class="mi-price">₹ 200</span><span class="mi-badge popular">Best Seller</span></div>
+        </div>
+        <div class="menu-item">
+          <div class="mi-emoji">🍳</div>
+          <div class="mi-veg-dot veg"></div>
+          <div class="mi-body"><div class="mi-name">Egg Fried Rice</div><div class="mi-desc">Fluffy basmati tossed with scrambled egg and vegetables.</div></div>
+          <div class="mi-right"><span class="mi-price">₹ 150</span></div>
+        </div>
+        <div class="menu-item">
+          <div class="mi-emoji">🌿</div>
+          <div class="mi-veg-dot veg"></div>
+          <div class="mi-body"><div class="mi-name">Veg Fried Rice</div><div class="mi-desc">Wok-tossed vegetables and rice. Light, healthy, tasty.</div></div>
+          <div class="mi-right"><span class="mi-price">₹ 130</span></div>
+        </div>
+        <div class="menu-item">
+          <div class="mi-emoji">🍝</div>
+          <div class="mi-veg-dot veg"></div>
+          <div class="mi-body"><div class="mi-name">Veg Schezwan Noodles</div><div class="mi-desc">Fiery Schezwan sauce tossed with vegetables and noodles.</div></div>
+          <div class="mi-right"><span class="mi-price">₹ 160</span><span class="mi-badge spicy">🔥 Spicy</span></div>
+        </div>
+      </div>
+
+      <!-- DESSERTS -->
+      <div class="menu-category" data-cat="desserts" id="cat-desserts" style="display:none">
+        <div class="menu-cat-header">
+          <span class="menu-cat-header-icon">🍮</span>
+          <span class="menu-cat-header-name">Desserts</span>
+          <span class="menu-cat-header-count">8 items</span>
+        </div>
+        <div class="menu-item">
+          <div class="mi-emoji loaded">🍮</div>
+          <div class="mi-veg-dot veg"></div>
+          <div class="mi-body"><div class="mi-name">Gulab Jamun (2 pcs)</div><div class="mi-desc">Soft milk-solid dumplings soaked in rose-cardamom sugar syrup. Timeless classic.</div></div>
+          <div class="mi-right"><span class="mi-price">₹ 60</span><span class="mi-badge popular">Loved</span></div>
+        </div>
+        <div class="menu-item">
+          <div class="mi-emoji">🍨</div>
+          <div class="mi-veg-dot veg"></div>
+          <div class="mi-body"><div class="mi-name">Kulfi Faluda</div><div class="mi-desc">Traditional Indian ice cream with rose syrup, vermicelli and sabja seeds.</div></div>
+          <div class="mi-right"><span class="mi-price">₹ 90</span><span class="mi-badge popular">Popular</span></div>
+        </div>
+        <div class="menu-item">
+          <div class="mi-emoji">🥛</div>
+          <div class="mi-veg-dot veg"></div>
+          <div class="mi-body"><div class="mi-name">Phirni</div><div class="mi-desc">Chilled slow-cooked rice pudding with cardamom and saffron. Subtly divine.</div></div>
+          <div class="mi-right"><span class="mi-price">₹ 80</span></div>
+        </div>
+      </div>
+
+      <!-- DRINKS -->
+      <div class="menu-category" data-cat="drinks" id="cat-drinks" style="display:none">
+        <div class="menu-cat-header">
+          <span class="menu-cat-header-icon">🥤</span>
+          <span class="menu-cat-header-name">Drinks & Beverages</span>
+          <span class="menu-cat-header-count">10 items</span>
+        </div>
+        <div class="menu-item">
+          <div class="mi-emoji loaded">🥛</div>
+          <div class="mi-veg-dot veg"></div>
+          <div class="mi-body"><div class="mi-name">Sweet Lassi</div><div class="mi-desc">Chilled thick yoghurt drink with sugar and a hint of cardamom. Best cooler.</div></div>
+          <div class="mi-right"><span class="mi-price">₹ 60</span><span class="mi-badge popular">Popular</span></div>
+        </div>
+        <div class="menu-item">
+          <div class="mi-emoji">🌹</div>
+          <div class="mi-veg-dot veg"></div>
+          <div class="mi-body"><div class="mi-name">Rose Lassi</div><div class="mi-desc">Creamy yoghurt blended with rose syrup. Refreshingly delightful.</div></div>
+          <div class="mi-right"><span class="mi-price">₹ 70</span></div>
+        </div>
+        <div class="menu-item">
+          <div class="mi-emoji">☕</div>
+          <div class="mi-veg-dot veg"></div>
+          <div class="mi-body"><div class="mi-name">Masala Chai</div><div class="mi-desc">Ginger, cardamom and spice-brewed tea. The perfect ending to a great meal.</div></div>
+          <div class="mi-right"><span class="mi-price">₹ 30</span><span class="mi-badge popular">Classic</span></div>
+        </div>
+        <div class="menu-item">
+          <div class="mi-emoji">🥭</div>
+          <div class="mi-veg-dot veg"></div>
+          <div class="mi-body"><div class="mi-name">Fresh Mango Juice</div><div class="mi-desc">Seasonal Alphonso mango blended with milk and a pinch of cardamom.</div></div>
+          <div class="mi-right"><span class="mi-price">₹ 80</span><span class="mi-badge new">Seasonal</span></div>
+        </div>
+      </div>
+
+    </div><!-- /menu-list -->
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════
+     PEAK HOURS
+════════════════════════════════════════════════ -->
+<section id="peak-hours">
+  <div class="section-head reveal">
+    <span class="section-eyebrow" style="color:var(--gold);">✦ Plan Your Visit ✦</span>
+    <h2 class="section-title" style="color:var(--gold-pale);">Smart Dining: <em>Beat the Rush</em></h2>
+  </div>
+
+  <div class="peak-layout">
+    <div class="peak-card reveal">
+      <div class="corner-ornament tl"></div>
+      <div class="corner-ornament br"></div>
+      <div class="peak-title">
+        <span>🕐</span> Live Restaurant Status
+      </div>
+      <p class="peak-desc">We're one of Secunderabad's busiest restaurants — which means our food is always fresh and in demand. Here's what to expect right now.</p>
+
+      <div id="live-status-badge"></div>
+
+      <div class="tip-box" style="margin-top:1.2rem;">
+        <p>⏱ <strong>Current estimated wait:</strong> <span id="est-wait">Checking...</span></p>
+        <p style="margin-top:4px; font-size:0.72rem; color:var(--cream4);">Status updates every 60 seconds</p>
+      </div>
+    </div>
+
+    <div class="peak-card reveal reveal-delay-1">
+      <div class="corner-ornament tl"></div>
+      <div class="corner-ornament br"></div>
+      <div class="peak-title">
+        <span>📊</span> Typical Wait Times
+      </div>
+      <p class="peak-desc">Plan your visit based on typical footfall patterns across the week.</p>
+
+      <div class="wait-timeline">
+        <div class="wait-row">
+          <span class="wait-time-label">12pm – 2pm</span>
+          <div class="wait-bar-wrap"><div class="wait-bar mid" style="width:60%"></div></div>
+          <span class="wait-label">15–20 min</span>
+        </div>
+        <div class="wait-row">
+          <span class="wait-time-label">2pm – 5pm</span>
+          <div class="wait-bar-wrap"><div class="wait-bar low" style="width:25%"></div></div>
+          <span class="wait-label">5–10 min</span>
+        </div>
+        <div class="wait-row">
+          <span class="wait-time-label">5pm – 7pm</span>
+          <div class="wait-bar-wrap"><div class="wait-bar mid" style="width:50%"></div></div>
+          <span class="wait-label">10–15 min</span>
+        </div>
+        <div class="wait-row">
+          <span class="wait-time-label">7pm – 9pm</span>
+          <div class="wait-bar-wrap"><div class="wait-bar high" style="width:95%"></div></div>
+          <span class="wait-label">30–45 min</span>
+        </div>
+        <div class="wait-row">
+          <span class="wait-time-label">9pm – 11pm</span>
+          <div class="wait-bar-wrap"><div class="wait-bar mid" style="width:55%"></div></div>
+          <span class="wait-label">15–20 min</span>
+        </div>
+      </div>
+
+      <div class="tip-box" style="margin-top:1.2rem;">
+        <p>💡 <strong>Pro Tip:</strong> Visit before <strong>7:30 PM</strong> for the shortest wait times. Lunch hours (2–5 PM) are the calmest — perfect for a relaxed family meal!</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════
+     REVIEWS
+════════════════════════════════════════════════ -->
+<section id="reviews">
+  <div class="section-head reveal">
+    <span class="section-eyebrow">✦ 12,900+ Happy Guests ✦</span>
+    <h2 class="section-title">A Legacy Built on <em>Trust</em></h2>
+  </div>
+
+  <div class="rating-showcase reveal">
+    <div class="rating-main">
+      <div class="rating-big">4.1</div>
+      <div class="rating-stars">★★★★</div>
+      <div class="rating-count">12,900+ Google Reviews</div>
+      <div class="rating-badge">🏅 Verified Google Business</div>
+    </div>
+    <div class="rating-divider"></div>
+    <div class="rating-breakdown">
+      <div class="rb-row"><span class="rb-label">5★</span><div class="rb-bar"><div class="rb-fill" style="width:52%"></div></div><span class="rb-count">6,708</span></div>
+      <div class="rb-row"><span class="rb-label">4★</span><div class="rb-bar"><div class="rb-fill" style="width:28%;background:var(--gold3)"></div></div><span class="rb-count">3,612</span></div>
+      <div class="rb-row"><span class="rb-label">3★</span><div class="rb-bar"><div class="rb-fill" style="width:11%;background:#ffa726"></div></div><span class="rb-count">1,419</span></div>
+      <div class="rb-row"><span class="rb-label">2★</span><div class="rb-bar"><div class="rb-fill" style="width:5%;background:#ff7043"></div></div><span class="rb-count">645</span></div>
+      <div class="rb-row"><span class="rb-label">1★</span><div class="rb-bar"><div class="rb-fill" style="width:4%;background:#ef5350"></div></div><span class="rb-count">516</span></div>
+    </div>
+    <div class="rating-divider"></div>
+    <div style="text-align:center;">
+      <div style="font-size:2.5rem;margin-bottom:8px;">🏆</div>
+      <div style="font-family:'Yeseva One',serif;font-size:1.1rem;color:var(--gold2);margin-bottom:4px;">Legacy Status</div>
+      <div style="font-size:0.7rem;color:var(--cream3);line-height:1.6;max-width:160px;">One of Secunderabad's most reviewed restaurants on Google</div>
+    </div>
+  </div>
+
+  <div class="reviews-grid">
+    <div class="review-card reveal">
+      <div class="rc-stars">★★★★★</div>
+      <p class="rc-text">"The <strong>Special Chicken Biryani</strong> is absolutely legendary. We drive 30 minutes just for this dish. <strong>Huge portions, incredible value for money.</strong>"</p>
+      <div class="rc-footer">
+        <div class="rc-avatar">👨</div>
+        <div><div class="rc-name">Srinivas Rao</div><div class="rc-sub">Local Guide · 47 reviews</div></div>
+        <div class="rc-g">🔵 Google</div>
+      </div>
+    </div>
+    <div class="review-card reveal reveal-delay-1">
+      <div class="rc-stars">★★★★★</div>
+      <p class="rc-text">"Yes, there's a wait — but trust me, it's <strong>completely worth it.</strong> The Manchow Soup and Chicken Tikka together is a combination I crave every week."</p>
+      <div class="rc-footer">
+        <div class="rc-avatar">👩</div>
+        <div><div class="rc-name">Lakshmi Prasad</div><div class="rc-sub">Regular · 2 years</div></div>
+        <div class="rc-g">🔵 Google</div>
+      </div>
+    </div>
+    <div class="review-card reveal reveal-delay-2">
+      <div class="rc-stars">★★★★</div>
+      <p class="rc-text">"Brought a group of 12 for a family dinner. <strong>Valet parking was smooth</strong>, staff managed us brilliantly. The <strong>Butter Naan with Paneer Curry</strong> is comfort food perfection."</p>
+      <div class="rc-footer">
+        <div class="rc-avatar">👨</div>
+        <div><div class="rc-name">Ramesh Sharma</div><div class="rc-sub">Family diner</div></div>
+        <div class="rc-g">🔵 Google</div>
+      </div>
+    </div>
+    <div class="review-card reveal">
+      <div class="rc-stars">★★★★★</div>
+      <p class="rc-text">"Been coming here for 8 years. The quality has never dipped. This place has <strong>legacy in every bite.</strong> Mayabazar is an institution in Secunderabad."</p>
+      <div class="rc-footer">
+        <div class="rc-avatar">🧓</div>
+        <div><div class="rc-name">Gopala Krishna</div><div class="rc-sub">8+ years regular</div></div>
+        <div class="rc-g">🔵 Google</div>
+      </div>
+    </div>
+    <div class="review-card reveal reveal-delay-1">
+      <div class="rc-stars">★★★★</div>
+      <p class="rc-text">"Dal Makhani here rivals any restaurant in Delhi. <strong>Generous portions, fair prices</strong> — you always leave full and happy. The kids love the Gulab Jamun!"</p>
+      <div class="rc-footer">
+        <div class="rc-avatar">👩</div>
+        <div><div class="rc-name">Sunita Mehta</div><div class="rc-sub">Family of 5</div></div>
+        <div class="rc-g">🔵 Google</div>
+      </div>
+    </div>
+    <div class="review-card reveal reveal-delay-2">
+      <div class="rc-stars">★★★★★</div>
+      <p class="rc-text">"Ordered biryani for office. <strong>15 biryanis, all arrived hot and perfect</strong> via Swiggy. Consistent quality at scale is impressive. Mayabazar never disappoints!"</p>
+      <div class="rc-footer">
+        <div class="rc-avatar">👨</div>
+        <div><div class="rc-name">Vivek Reddy</div><div class="rc-sub">Office bulk order</div></div>
+        <div class="rc-g">🔵 Google</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════
+     ORDER STRIP
+════════════════════════════════════════════════ -->
+<div id="order-strip" class="reveal">
+  <div class="order-strip-text">
+    <div class="order-strip-title">Hungry? Order Right Now.</div>
+    <div class="order-strip-sub">Delivery via Swiggy & Zomato · Takeaway by phone</div>
+  </div>
+  <div class="order-btns">
+    <a href="https://swiggy.com" target="_blank" rel="noopener" class="delivery-cta swiggy">
+      🛵 Order on Swiggy
+    </a>
+    <a href="https://zomato.com" target="_blank" rel="noopener" class="delivery-cta zomato">
+      🍽️ Order on Zomato
+    </a>
+    <a href="tel:+914027800000" class="delivery-cta call">
+      📞 Call for Takeaway
+    </a>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════
+     LOCATION
+════════════════════════════════════════════════ -->
+<section id="location">
+  <div class="section-head reveal">
+    <span class="section-eyebrow">✦ Find Us ✦</span>
+    <h2 class="section-title">Karkhana, <em>Secunderabad</em></h2>
+  </div>
+
+  <div class="loc-layout">
+    <a href="https://maps.google.com/?q=Mayabazar+Restaurant+Karkhana+Secunderabad" target="_blank" rel="noopener" class="loc-map-placeholder reveal">
+      <div class="loc-map-pin">📍</div>
+      <div class="loc-map-text">Mayabazar Restaurant<br>Karkhana, Secunderabad</div>
+      <div class="loc-map-sub">Click to open in Google Maps</div>
+      <button class="loc-map-btn">Get Directions →</button>
+    </a>
+
+    <div class="loc-info reveal reveal-delay-1">
+      <div class="loc-info-card">
+        <div class="loc-icon">📍</div>
+        <div>
+          <div class="loc-label">Address</div>
+          <div class="loc-val">Karkhana, Secunderabad<br>Hyderabad, Telangana</div>
+          <div class="loc-sub">Landmark: Near Karkhana Main Road</div>
+        </div>
+      </div>
+
+      <div class="loc-info-card">
+        <div class="loc-icon">🕐</div>
+        <div>
+          <div class="loc-label">Hours</div>
+          <div class="loc-val" id="loc-status">12:00 PM – 11:00 PM</div>
+          <div class="loc-sub">Open every day including public holidays</div>
+        </div>
+      </div>
+
+      <div class="loc-info-card">
+        <div class="loc-icon">📞</div>
+        <div>
+          <div class="loc-label">Contact</div>
+          <div class="loc-val">
+            <a href="tel:+914027800000">+91 40 2780 0000</a>
+          </div>
+          <div class="loc-sub">For reservations, bulk orders & takeaway</div>
+        </div>
+      </div>
+
+      <div class="loc-info-card">
+        <div class="loc-icon">🅿️</div>
+        <div>
+          <div class="loc-label">Parking</div>
+          <div class="loc-val">Complimentary Valet Parking</div>
+          <div>
+            <div class="valet-badge">🚗 Valet Available</div>
+          </div>
+          <div class="loc-sub">Valet service at main entrance · No parking hassles</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════
+     FOOTER
+════════════════════════════════════════════════ -->
+<footer>
+  <div class="divider-ornament" style="margin-bottom:2.5rem;"><span>✦ ✦ ✦</span></div>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand-name">Mayabazar Restaurant</div>
+      <div class="footer-brand-tel">మాయా బజార్ రెస్టారెంట్ · Karkhana, Secunderabad</div>
+      <p class="footer-desc">A legendary institution serving authentic North Indian and Chinese cuisine with generous portions and value for money since decades. 12,900+ happy guests can't be wrong.</p>
+      <div style="margin-top:1.2rem;display:flex;gap:10px;flex-wrap:wrap;">
+        <a href="https://swiggy.com" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:6px;background:rgba(252,128,25,0.15);border:1px solid rgba(252,128,25,0.3);border-radius:6px;padding:7px 14px;font-size:0.72rem;font-weight:700;color:#fc8019;text-decoration:none;transition:all 0.2s;">🛵 Swiggy</a>
+        <a href="https://zomato.com" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:6px;background:rgba(226,55,68,0.15);border:1px solid rgba(226,55,68,0.3);border-radius:6px;padding:7px 14px;font-size:0.72rem;font-weight:700;color:#e23744;text-decoration:none;transition:all 0.2s;">🍽️ Zomato</a>
+        <a href="tel:+914027800000" style="display:flex;align-items:center;gap:6px;background:var(--gold-dim);border:1px solid var(--gold-border);border-radius:6px;padding:7px 14px;font-size:0.72rem;font-weight:700;color:var(--gold2);text-decoration:none;transition:all 0.2s;">📞 Call Us</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Quick Links</div>
+      <div class="footer-links">
+        <a href="#popular">Popular Dishes</a>
+        <a href="#menu">Full Menu</a>
+        <a href="#peak-hours">Wait Times</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#location">Location & Valet</a>
+        <a href="#order-strip">Order Online</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Visit Us</div>
+      <div class="footer-links">
+        <a href="#">Karkhana, Secunderabad</a>
+        <a href="#">Hyderabad, Telangana</a>
+        <a href="#">Open: 12 PM – 11 PM Daily</a>
+        <a href="#" style="color:var(--gold)!important;">🚗 Valet Parking Available</a>
+        <a href="https://maps.google.com/?q=Mayabazar+Karkhana+Secunderabad" target="_blank" rel="noopener" style="color:var(--gold)!important;">📍 Get Directions</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Mayabazar Restaurant, Karkhana, Secunderabad. All rights reserved.</span>
+    <div class="footer-socials">
+      <a class="social-btn" title="Instagram">📸</a>
+      <a class="social-btn" title="Facebook">📘</a>
+      <a class="social-btn" href="https://maps.google.com/?q=Mayabazar+Karkhana+Secunderabad" target="_blank" title="Maps">🗺️</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ════════════════════════════════════════════════
+     BOTTOM TAB BAR (Mobile)
+════════════════════════════════════════════════ -->
+<nav class="bottom-tab-bar" id="bottom-tabs" aria-label="Mobile navigation">
+  <a href="#menu" class="tab-btn" onclick="setActiveTab(this)">
+    <span class="tab-icon">📋</span>
+    <span class="tab-label">Menu</span>
+  </a>
+  <a href="#order-strip" class="tab-btn" onclick="setActiveTab(this)">
+    <span class="tab-icon">🛒</span>
+    <span class="tab-label">Order</span>
+  </a>
+  <a href="tel:+914027800000" class="tab-btn">
+    <span class="tab-icon">📞</span>
+    <span class="tab-label">Call</span>
+  </a>
+  <a href="#location" class="tab-btn" onclick="setActiveTab(this)">
+    <span class="tab-icon">📍</span>
+    <span class="tab-label">Location</span>
+  </a>
+</nav>
+
+<!-- ════════════════════════════════════════════════
+     JAVASCRIPT
+════════════════════════════════════════════════ -->
+<script>
+/* ── Filmstrip ── */
+function buildFilmstrip(id) {
+  const el = document.getElementById(id);
+  let html = '';
+  for (let i = 0; i < 80; i++) html += '<span></span>';
+  el.innerHTML = html + html;
+}
+buildFilmstrip('fs-top');
+buildFilmstrip('fs-bot');
+
+/* ── Nav scroll ── */
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 80);
+}, { passive: true });
+
+/* ── Scroll reveal ── */
+const revObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('visible'); revObs.unobserve(e.target); }
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => revObs.observe(el));
+
+/* ── Emoji fade-in ── */
+const emojiObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const emojis = e.target.querySelectorAll('.mi-emoji:not(.loaded)');
+      emojis.forEach((em, i) => {
+        setTimeout(() => em.classList.add('loaded'), i * 60);
+      });
+      emojiObs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.05 });
+document.querySelectorAll('.menu-category').forEach(el => emojiObs.observe(el));
+
+/* ── Menu category filter ── */
+function showCat(cat, btn) {
+  document.querySelectorAll('.menu-cat-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.menu-category[data-cat]').forEach(el => {
+    el.style.display = el.dataset.cat === cat ? '' : 'none';
+  });
+  // Scroll to menu list on mobile
+  if (window.innerWidth < 768) {
+    document.getElementById('menu-list').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+}
+
+/* ── Live status ── */
+function updateLiveStatus() {
+  const now = new Date();
+  const ist = new Date(now.toLocaleString('en-US', { timeZone: 'Asia/Kolkata' }));
+  const h = ist.getHours(), m = ist.getMinutes();
+  const mins = h * 60 + m;
+  const isOpen = mins >= (12 * 60) && mins < (23 * 60);
+
+  // Peak hours: 7pm–9pm
+  const isPeak = mins >= (19 * 60) && mins < (21 * 60);
+  const isBusy = mins >= (12 * 60 + 30) && mins < (14 * 60 + 30);
+
+  const badge = document.getElementById('live-status-badge');
+  const waitEl = document.getElementById('est-wait');
+  const locStatus = document.getElementById('loc-status');
+
+  if (!isOpen) {
+    badge.innerHTML = '<span class="live-status closed"><span class="status-dot"></span>Closed Now · Opens 12 PM</span>';
+    if (waitEl) waitEl.textContent = 'Closed — Opens at 12:00 PM';
+    if (locStatus) locStatus.innerHTML = '<span style="color:#ef5350;font-size:0.8rem;">● Closed</span> · Opens 12:00 PM';
+  } else if (isPeak) {
+    badge.innerHTML = '<span class="live-status busy"><span class="status-dot"></span>Peak Hours — Expect Wait</span>';
+    if (waitEl) waitEl.textContent = '30–45 minutes (Peak dinner rush)';
+    if (locStatus) locStatus.innerHTML = '12:00 PM – 11:00 PM · <span style="color:#ffa726;font-size:0.8rem;">● Busy Now</span>';
+  } else if (isBusy) {
+    badge.innerHTML = '<span class="live-status busy"><span class="status-dot"></span>Busy — Lunch Rush</span>';
+    if (waitEl) waitEl.textContent = '15–20 minutes';
+    if (locStatus) locStatus.innerHTML = '12:00 PM – 11:00 PM · <span style="color:#ffa726;font-size:0.8rem;">● Lunch Rush</span>';
+  } else {
+    badge.innerHTML = '<span class="live-status open"><span class="status-dot"></span>Open Now — Come on in!</span>';
+    if (waitEl) waitEl.textContent = '5–15 minutes (Comfortable)';
+    if (locStatus) locStatus.innerHTML = '12:00 PM – 11:00 PM · <span style="color:#66bb6a;font-size:0.8rem;">● Open Now</span>';
+  }
+}
+updateLiveStatus();
+setInterval(updateLiveStatus, 60000);
+
+/* ── Mobile tab ── */
+function setActiveTab(el) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+}
+
+/* ── Highlight tab on scroll ── */
+const sections = ['menu', 'order-strip', 'location'];
+const tabMap = { 'menu': 0, 'order-strip': 1, 'location': 3 };
+window.addEventListener('scroll', () => {
+  const tabs = document.querySelectorAll('.tab-btn');
+  for (const id of sections) {
+    const el = document.getElementById(id);
+    if (!el) continue;
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight / 2 && rect.bottom > 0) {
+      tabs.forEach(t => t.classList.remove('active'));
+      const idx = tabMap[id];
+      if (idx !== undefined) tabs[idx]?.classList.add('active');
+      break;
+    }
+  }
+}, { passive: true });
+</script>
+</body>
+</html>
